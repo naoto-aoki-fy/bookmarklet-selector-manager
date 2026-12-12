@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bookmarklet Selector Manager</title>
+    <link rel="stylesheet" href="/admin.css">
+    <script type="module" src="/admin.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Bookmarklet Selector Manager</h1>
+      <div class="workspace">
+        <section class="card" aria-labelledby="entries-heading">
+          <h2 id="entries-heading">Entries</h2>
+          <ul id="entries" class="entries"></ul>
+        </section>
+
+        <section class="card" aria-labelledby="editor-heading">
+          <h2 id="editor-heading">New entry</h2>
+          <form id="entry-form">
+            <div id="entry-fields" class="fields">
+              <div>
+                <label for="title">Title</label>
+                <input id="title" required>
+              </div>
+              <div>
+                <p id="match-label" class="label"><code>match(url)</code> function</p>
+                <div id="match-editor" class="editor"></div>
+              </div>
+              <div>
+                <p id="code-label" class="label"><code>code()</code> function</p>
+                <div id="code-editor" class="editor"></div>
+              </div>
+            </div>
+            <div class="actions">
+              <button id="save" class="primary" type="submit">Save</button>
+              <button id="new" type="button">New</button>
+              <button id="delete" class="danger" type="button">Delete</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="output-heading">
+        <h2 id="output-heading"><label for="bookmarklet-url">Generated bookmarklet URL</label></h2>
+        <textarea id="bookmarklet-url" rows="4" readonly spellcheck="false"></textarea>
+        <div class="actions">
+          <button id="copy" class="primary" type="button" disabled>Copy URL</button>
+          <button id="regenerate" type="button">Regenerate</button>
+        </div>
+      </section>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>
