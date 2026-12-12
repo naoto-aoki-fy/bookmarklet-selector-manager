@@ -1,8 +1,3 @@
-import { javascript } from "@codemirror/lang-javascript";
-import { defaultHighlightStyle, HighlightStyle, syntaxHighlighting } from "@codemirror/language";
-import { EditorState } from "@codemirror/state";
-import { EditorView } from "@codemirror/view";
-import { basicSetup } from "codemirror";
 import type { Bookmarklet, BookmarkletInput } from "../src/bookmarklets.ts";
 import { generateBookmarkletUrl } from "./generate.ts";
 import "./admin.css";
@@ -12,6 +7,8 @@ const entries = document.querySelector<HTMLUListElement>("#entries")!;
 const form = document.querySelector<HTMLFormElement>("#entry-form")!;
 const fields = document.querySelector<HTMLElement>("#entry-fields")!;
 const title = document.querySelector<HTMLInputElement>("#title")!;
+const matchEditor = document.querySelector<HTMLTextAreaElement>("#match-editor")!;
+const codeEditor = document.querySelector<HTMLTextAreaElement>("#code-editor")!;
 const heading = document.querySelector<HTMLElement>("#editor-heading")!;
 const save = document.querySelector<HTMLButtonElement>("#save")!;
 const newEntry = document.querySelector<HTMLButtonElement>("#new")!;
@@ -23,46 +20,9 @@ const status = document.querySelector<HTMLElement>("#status")!;
 
 const defaultMatch = "function (url) {\n  return true;\n}";
 const defaultCode = "function () {\n  alert('hello');\n}";
-const highlightColors: Record<string, string | undefined> = {
-  "#404740": "var(--muted)",
-  "#164": "var(--accent)",
-  "#085": "var(--accent)",
-};
-const editorHighlighting = syntaxHighlighting(HighlightStyle.define(
-  defaultHighlightStyle.specs.map((style) => {
-    const color = highlightColors[style.color];
-    if (!style.color) return style;
-    return { ...style, color: color ?? `light-dark(${style.color}, #dcc4ff)` };
-  }),
-));
-const matchEditor = createEditor("match", defaultMatch);
-const codeEditor = createEditor("code", defaultCode);
 let items: Bookmarklet[] = [];
 let activeId: number | undefined;
 let busy = false;
-
-function createEditor(name: string, initialValue: string) {
-  const extensions = [
-    basicSetup,
-    editorHighlighting,
-    javascript(),
-    EditorView.lineWrapping,
-    EditorView.contentAttributes.of({ "aria-labelledby": `${name}-label` }),
-  ];
-  const view = new EditorView({
-    parent: document.getElementById(`${name}-editor`)!,
-    state: EditorState.create({ doc: initialValue, extensions }),
-  });
-
-  return {
-    get value() {
-      return view.state.doc.toString();
-    },
-    load(doc: string) {
-      view.setState(EditorState.create({ doc, extensions }));
-    },
-  };
-}
 
 async function request<T>(path: string, method = "GET", input?: BookmarkletInput): Promise<T> {
   const response = await fetch(path, {
@@ -102,8 +62,8 @@ function select(item?: Bookmarklet) {
   activeId = item?.id;
   heading.textContent = item ? `Edit entry #${item.id}` : "New entry";
   title.value = item?.title ?? "";
-  matchEditor.load(item?.match_js ?? defaultMatch);
-  codeEditor.load(item?.code_js ?? defaultCode);
+  matchEditor.value = item?.match_js ?? defaultMatch;
+  codeEditor.value = item?.code_js ?? defaultCode;
   markSelected();
   syncControls();
 }
@@ -221,5 +181,5 @@ copy.addEventListener("click", async () => {
   }
 });
 
-syncControls();
+select();
 void run(() => refresh("Loaded."));

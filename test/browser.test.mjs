@@ -72,7 +72,7 @@ async function launchChrome(t, profile) {
   return { send, evaluate, events };
 }
 
-test("admin CRUD, CodeMirror, clipboard, and standalone selector in Chrome", { timeout: 60000 }, async (t) => {
+test("admin CRUD, clipboard, and standalone selector in Chrome", { timeout: 60000 }, async (t) => {
   const worker = await startWorker(t, { authenticated: true });
   const chrome = await launchChrome(t, join(worker.directory, "chrome"));
   const { send, evaluate } = chrome;
@@ -103,8 +103,8 @@ test("admin CRUD, CodeMirror, clipboard, and standalone selector in Chrome", { t
   async function create({ title, match, code }) {
     await click("#new");
     await fill("#title", title);
-    await fill("#match-editor .cm-content", match);
-    await fill("#code-editor .cm-content", code);
+    await fill("#match-editor", match);
+    await fill("#code-editor", code);
     await click("#save");
     await status("Created entry");
     assert.equal(await evaluate('document.querySelector("#status").hasAttribute("data-error")'), false);
@@ -123,7 +123,8 @@ test("admin CRUD, CodeMirror, clipboard, and standalone selector in Chrome", { t
   await send("Page.navigate", { url: worker.origin });
   await status("Loaded.");
   await checkColorSchemes("document.documentElement", "rgb(250, 250, 250)", "rgb(20, 24, 28)");
-  assert.equal(await evaluate('document.querySelectorAll(".cm-editor").length'), 2);
+  assert.equal(await evaluate('document.querySelector("textarea#match-editor").value'), "function (url) {\n  return true;\n}");
+  assert.equal(await evaluate('document.querySelector("textarea#code-editor").value'), "function () {\n  alert('hello');\n}");
   assert.equal(await evaluate('document.querySelector("#delete").disabled'), true);
 
   const specialty = "Chrome <em>日本語 # %23</em>";
@@ -138,8 +139,9 @@ test("admin CRUD, CodeMirror, clipboard, and standalone selector in Chrome", { t
   assert.equal(await evaluate('document.querySelector("#entries em")'), null);
 
   await edit(specialty);
+  assert.equal(await evaluate('document.querySelector("#code-editor").value'), 'function () { window.name = "old"; }');
   const result = "updated # %23 日本語";
-  await fill("#code-editor .cm-content", `function () { this.name = ${JSON.stringify(result)}; }`);
+  await fill("#code-editor", `function () { this.name = ${JSON.stringify(result)}; }`);
   await click("#save");
   await status("Updated entry.");
 
