@@ -1,4 +1,5 @@
 import { javascript } from "@codemirror/lang-javascript";
+import { defaultHighlightStyle, HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { basicSetup } from "codemirror";
@@ -22,6 +23,17 @@ const status = document.querySelector<HTMLElement>("#status")!;
 
 const defaultMatch = "function (url) {\n  return true;\n}";
 const defaultCode = "function () {\n  alert('hello');\n}";
+const highlightColors: Record<string, string | undefined> = {
+  "#404740": "var(--muted)",
+  "#164": "var(--accent)",
+  "#085": "var(--accent)",
+};
+const editorHighlighting = syntaxHighlighting(HighlightStyle.define(
+  defaultHighlightStyle.specs.map((style) => {
+    const color = highlightColors[style.color];
+    return color ? { ...style, color } : style;
+  }),
+));
 const matchEditor = createEditor("match", defaultMatch);
 const codeEditor = createEditor("code", defaultCode);
 let items: Bookmarklet[] = [];
@@ -31,6 +43,7 @@ let busy = false;
 function createEditor(name: string, initialValue: string) {
   const extensions = [
     basicSetup,
+    editorHighlighting,
     javascript(),
     EditorView.lineWrapping,
     EditorView.contentAttributes.of({ "aria-labelledby": `${name}-label` }),

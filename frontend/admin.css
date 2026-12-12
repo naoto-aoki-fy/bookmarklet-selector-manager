@@ -1,11 +1,13 @@
 :root {
   color-scheme: light;
   font: 16px/1.5 system-ui, sans-serif;
-  color: #182631;
-  background: #edf2f4;
-  --border: #cbd7df;
-  --accent: #125953;
-  --muted: #4d6271;
+  color: #191919;
+  background: #fafafa;
+  --border: #d4d4d4;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #dbeafe;
+  --muted: #595959;
 }
 
 * { box-sizing: border-box; }
@@ -48,12 +50,14 @@ textarea, .cm-editor { font: .875rem/1.5 ui-monospace, monospace; }
 .cm-editor { min-height: 7rem; max-height: 18rem; }
 .cm-scroller { min-height: 7rem; }
 .editor:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.editor .cm-content .cm-selectionMatch:not(.cm-searchMatch *),
+.editor .cm-focused .cm-matchingBracket { background-color: var(--accent-soft); }
 
 .actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .875rem; }
 button { padding: .45rem .8rem; border: 1px solid var(--border); border-radius: .5rem; background: white; cursor: pointer; }
 button:hover:enabled { border-color: var(--accent); }
 button.primary { background: var(--accent); border-color: var(--accent); color: white; font-weight: 600; }
-button.primary:hover:enabled { background: #0c4540; }
+button.primary:hover:enabled { background: var(--accent-hover); }
 button.danger { color: #992d31; }
 button:disabled { opacity: .5; cursor: default; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

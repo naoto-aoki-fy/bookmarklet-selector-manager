@@ -8,6 +8,9 @@ interface SelectorEntry {
 export function selectorRuntime(items: SelectorEntry[]) {
   const rootId = "bookmarklet-selector";
   const closeEvent = "bookmarklet-selector-close";
+  const border = "#d4d4d4";
+  const accent = "#1d4ed8";
+  const textColor = "#191919";
   document.getElementById(rootId)?.dispatchEvent(new Event(closeEvent));
 
   function element<K extends keyof HTMLElementTagNameMap>(
@@ -23,11 +26,11 @@ export function selectorRuntime(items: SelectorEntry[]) {
 
   function button(text: string, primary = false) {
     const node = element("button", {
-      border: "1px solid #cbd7df",
+      border: `1px solid ${border}`,
       borderRadius: "6px",
       padding: "6px 12px",
-      background: primary ? "#125953" : "white",
-      color: primary ? "white" : "#182631",
+      background: primary ? accent : "white",
+      color: primary ? "white" : textColor,
       cursor: "pointer",
       font: "inherit",
     }, text);
@@ -45,10 +48,11 @@ export function selectorRuntime(items: SelectorEntry[]) {
     width: "min(520px, calc(100% - 32px))",
     maxHeight: "calc(100% - 32px)",
     boxSizing: "border-box",
+    colorScheme: "light",
     background: "#fff",
-    color: "#182631",
+    color: textColor,
     padding: "16px",
-    border: "1px solid #cbd7df",
+    border: `1px solid ${border}`,
     borderRadius: "12px",
     boxShadow: "0 12px 40px #0004",
     font: "14px/1.5 system-ui, sans-serif",
@@ -73,7 +77,7 @@ export function selectorRuntime(items: SelectorEntry[]) {
     boxSizing: "border-box",
     font: "inherit",
     padding: "8px",
-    border: "1px solid #cbd7df",
+    border: `1px solid ${border}`,
     borderRadius: "6px",
   });
   search.type = "search";
@@ -88,7 +92,7 @@ export function selectorRuntime(items: SelectorEntry[]) {
     maxHeight: "min(320px, 45vh)",
     overflow: "auto",
     margin: "10px 0",
-    border: "1px solid #cbd7df",
+    border: `1px solid ${border}`,
     borderRadius: "6px",
   });
   list.id = "selector-options";
@@ -127,8 +131,8 @@ export function selectorRuntime(items: SelectorEntry[]) {
     active = Math.max(0, Math.min(index, options.length - 1));
     options.forEach((option, i) => {
       option.setAttribute("aria-selected", String(i === active));
-      option.style.background = i === active ? "#e1f2ef" : "#fff";
-      option.style.outline = i === active ? "1px solid #125953" : "none";
+      option.style.background = i === active ? "#dbeafe" : "#fff";
+      option.style.outline = i === active ? `1px solid ${accent}` : "none";
       option.style.outlineOffset = "-1px";
     });
     search.setAttribute("aria-activedescendant", options[active].id);
