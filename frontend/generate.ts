@@ -21,5 +21,5 @@ export async function generateBookmarkletUrl(items: readonly BookmarkletInput[])
     format: { comments: false, ascii_only: true },
   });
   if (!code) throw new Error("Terser produced no JavaScript.");
-  return `javascript:${encodeURIComponent(code)}`;
+  return `javascript:${code.replaceAll("%", "%25").replaceAll("\"", "%22")}`;
 }

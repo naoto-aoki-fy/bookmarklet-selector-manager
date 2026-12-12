@@ -21,7 +21,9 @@ test("compiles legacy function expressions without evaluating them during genera
     code_js: "(() => { throw new Error('Generation must never execute this'); })()",
   }]);
   assert.doesNotThrow(() => new Script(decodeURIComponent(url.slice("javascript:".length))));
-  assert.ok(!url.includes("#"));
+  assert.ok(url.includes("# %2523"));
+  assert.ok(url.includes("%22"));
+  assert.ok(!url.includes('"'));
   assert.ok(!url.includes("\n"));
 });
 
