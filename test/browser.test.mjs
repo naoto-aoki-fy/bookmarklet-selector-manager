@@ -81,6 +81,13 @@ test("admin CRUD, CodeMirror, clipboard, and standalone selector in Chrome", { t
   const click = (selector) => evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
   const type = (text) => send("Input.insertText", { text });
 
+  async function checkColorSchemes(element, light, dark) {
+    for (const [value, expected] of [["light", light], ["dark", dark]]) {
+      await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value }] });
+      assert.equal(await evaluate(`getComputedStyle(${element}).backgroundColor`), expected);
+    }
+  }
+
   async function key(value, code, keyCode, modifiers = 0) {
     const params = { key: value, code, windowsVirtualKeyCode: keyCode, modifiers };
     await send("Input.dispatchKeyEvent", { type: "rawKeyDown", ...params });
@@ -115,6 +122,7 @@ test("admin CRUD, CodeMirror, clipboard, and standalone selector in Chrome", { t
   });
   await send("Page.navigate", { url: worker.origin });
   await status("Loaded.");
+  await checkColorSchemes("document.documentElement", "rgb(250, 250, 250)", "rgb(20, 24, 28)");
   assert.equal(await evaluate('document.querySelectorAll(".cm-editor").length'), 2);
   assert.equal(await evaluate('document.querySelector("#delete").disabled'), true);
 
@@ -170,6 +178,7 @@ test("admin CRUD, CodeMirror, clipboard, and standalone selector in Chrome", { t
 
   await invoke();
   await waitForPage(overlay + " !== null", "the bookmarklet dialog");
+  await checkColorSchemes(`${shadow}.querySelector("dialog")`, "rgb(255, 255, 255)", "rgb(32, 40, 45)");
   assert.deepEqual(await labels(), ["Global", specialty]);
   await invoke();
   await waitForPage(`${overlay}?.shadowRoot.querySelector("dialog").open`, "the reopened bookmarklet dialog");
