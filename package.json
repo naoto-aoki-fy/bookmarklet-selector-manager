@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build": "node scripts/build-frontend.mjs",
-    "build:worker": "wrangler deploy --dry-run --outdir .build/worker",
+    "build:worker": "wrangler deploy --dry-run --outdir .build/worker --name bookmarklet-selector-manager",
     "typecheck": "tsc --project tsconfig.frontend.json && tsc --project tsconfig.worker.json",
     "dev": "wrangler dev --local",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
