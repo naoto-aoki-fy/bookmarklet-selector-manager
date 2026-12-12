@@ -31,7 +31,8 @@ const highlightColors: Record<string, string | undefined> = {
 const editorHighlighting = syntaxHighlighting(HighlightStyle.define(
   defaultHighlightStyle.specs.map((style) => {
     const color = highlightColors[style.color];
-    return color ? { ...style, color } : style;
+    if (!style.color) return style;
+    return { ...style, color: color ?? `light-dark(${style.color}, #dcc4ff)` };
   }),
 ));
 const matchEditor = createEditor("match", defaultMatch);

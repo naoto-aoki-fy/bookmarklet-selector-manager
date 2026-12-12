@@ -8,9 +8,9 @@ interface SelectorEntry {
 export function selectorRuntime(items: SelectorEntry[]) {
   const rootId = "bookmarklet-selector";
   const closeEvent = "bookmarklet-selector-close";
-  const border = "#d4d4d4";
-  const accent = "#1d4ed8";
-  const textColor = "#191919";
+  const border = "light-dark(#d4d4d4, #657680)";
+  const accent = "light-dark(#1d4ed8, #92baff)";
+  const textColor = "light-dark(#191919, #edf3f5)";
   document.getElementById(rootId)?.dispatchEvent(new Event(closeEvent));
 
   function element<K extends keyof HTMLElementTagNameMap>(
@@ -29,8 +29,8 @@ export function selectorRuntime(items: SelectorEntry[]) {
       border: `1px solid ${border}`,
       borderRadius: "6px",
       padding: "6px 12px",
-      background: primary ? accent : "white",
-      color: primary ? "white" : textColor,
+      background: primary ? accent : "light-dark(white, #20282d)",
+      color: primary ? "light-dark(white, #102925)" : textColor,
       cursor: "pointer",
       font: "inherit",
     }, text);
@@ -42,14 +42,14 @@ export function selectorRuntime(items: SelectorEntry[]) {
   root.id = rootId;
   const shadow = root.attachShadow({ mode: "open" });
   const dialog = element("dialog", {
+    colorScheme: "light dark",
     position: "fixed",
     inset: "0",
     margin: "auto",
     width: "min(520px, calc(100% - 32px))",
     maxHeight: "calc(100% - 32px)",
     boxSizing: "border-box",
-    colorScheme: "light",
-    background: "#fff",
+    background: "light-dark(#fff, #20282d)",
     color: textColor,
     padding: "16px",
     border: `1px solid ${border}`,
@@ -131,7 +131,7 @@ export function selectorRuntime(items: SelectorEntry[]) {
     active = Math.max(0, Math.min(index, options.length - 1));
     options.forEach((option, i) => {
       option.setAttribute("aria-selected", String(i === active));
-      option.style.background = i === active ? "#dbeafe" : "#fff";
+      option.style.background = i === active ? "light-dark(#dbeafe, #314866)" : "light-dark(#fff, #20282d)";
       option.style.outline = i === active ? `1px solid ${accent}` : "none";
       option.style.outlineOffset = "-1px";
     });
